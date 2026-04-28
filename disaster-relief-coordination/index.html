@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReliefLink Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="dashboard">
+
+  <aside class="sidebar">
+    <h2>ReliefLink</h2>
+    <nav>
+      <a class="active">Dashboard</a>
+      <a>Tasks</a>
+      <a>Volunteers</a>
+      <a>Reports</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <h1>Disaster Relief Dashboard</h1>
+        <p>Coordinate urgent tasks, volunteers, and relief operations</p>
+      </div>
+
+      <button id="registerVolunteerBtn" class="dark-btn">
+        Register Volunteer
+      </button>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card blue">
+        <h3>Active Tasks</h3>
+        <span id="activeTasksCount">0</span>
+      </div>
+
+      <div class="stat-card red">
+        <h3>Critical</h3>
+        <span id="criticalTasksCount">0</span>
+      </div>
+
+      <div class="stat-card green">
+        <h3>Total Volunteers</h3>
+        <span id="volunteersCount">0</span>
+      </div>
+
+      <div class="stat-card purple">
+        <h3>Completed Today</h3>
+        <span id="completedTodayCount">0</span>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="Search tasks by title, description, or skills..."
+      />
+
+      <div class="priority-tabs">
+        <button class="priority-filter active" data-priority="all">All</button>
+        <button class="priority-filter" data-priority="critical">Critical</button>
+        <button class="priority-filter" data-priority="high">High</button>
+        <button class="priority-filter" data-priority="medium">Medium</button>
+        <button class="priority-filter" data-priority="low">Low</button>
+      </div>
+
+      <button id="newTaskFab" class="primary-btn">+ New Task</button>
+    </section>
+
+    <section id="taskGrid" class="task-grid"></section>
+
+  </main>
+</div>
+
+<!-- Create Task Modal -->
+<div id="taskModal" class="modal-overlay hidden">
+  <div class="modal">
+    <button class="close-modal" data-close="taskModal">×</button>
+
+    <h2>Create New Task</h2>
+
+    <form id="taskForm">
+      <label>
+        Task Title *
+        <input type="text" id="taskTitle" />
+        <small class="error" id="titleError"></small>
+      </label>
+
+      <label>
+        Description *
+        <textarea id="taskDescription"></textarea>
+        <small class="error" id="descriptionError"></small>
+      </label>
+
+      <label>
+        Priority
+        <select id="taskPriority">
+          <option value="critical">Critical</option>
+          <option value="high">High</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+      </label>
+
+      <label>
+        Minimum Volunteers
+        <input type="number" id="minVolunteers" min="1" value="1" />
+      </label>
+
+      <label>
+        Required Skills
+        <input
+          type="text"
+          id="requiredSkills"
+          placeholder="medical, rescue, logistics"
+        />
+      </label>
+
+      <button type="submit" id="createTaskBtn" class="primary-btn">
+        Create Task
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Register Volunteer Modal -->
+<div id="volunteerModal" class="modal-overlay hidden">
+  <div class="modal">
+    <button class="close-modal" data-close="volunteerModal">×</button>
+
+    <h2>Register Volunteer</h2>
+
+    <form id="volunteerForm">
+      <label>
+        Name *
+        <input type="text" id="volName" required />
+      </label>
+
+      <label>
+        Email *
+        <input type="email" id="volEmail" required />
+      </label>
+
+      <label>
+        Skills *
+        <input type="text" id="volSkills" placeholder="medical, transport" required />
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="volAvailability" checked />
+        Available
+      </label>
+
+      <button type="submit" class="primary-btn">
+        Register Volunteer
+      </button>
+    </form>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
